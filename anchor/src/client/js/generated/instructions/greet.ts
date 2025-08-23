@@ -24,12 +24,10 @@ import {
   type InstructionWithAccounts,
   type InstructionWithData,
   type ReadonlyUint8Array,
-} from 'gill';
-import { LOTTERY_APP_PROGRAM_ADDRESS } from '../programs';
+} from "gill";
+import { LOTTERY_APP_PROGRAM_ADDRESS } from "../programs";
 
-export const GREET_DISCRIMINATOR = new Uint8Array([
-  203, 194, 3, 150, 228, 58, 181, 62,
-]);
+export const GREET_DISCRIMINATOR = new Uint8Array([203, 194, 3, 150, 228, 58, 181, 62]);
 
 export function getGreetDiscriminatorBytes() {
   return fixEncoderSize(getBytesEncoder(), 8).encode(GREET_DISCRIMINATOR);
@@ -38,42 +36,30 @@ export function getGreetDiscriminatorBytes() {
 export type GreetInstruction<
   TProgram extends string = typeof LOTTERY_APP_PROGRAM_ADDRESS,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
-> = Instruction<TProgram> &
-  InstructionWithData<ReadonlyUint8Array> &
-  InstructionWithAccounts<TRemainingAccounts>;
+> = Instruction<TProgram> & InstructionWithData<ReadonlyUint8Array> & InstructionWithAccounts<TRemainingAccounts>;
 
 export type GreetInstructionData = { discriminator: ReadonlyUint8Array };
 
 export type GreetInstructionDataArgs = {};
 
 export function getGreetInstructionDataEncoder(): FixedSizeEncoder<GreetInstructionDataArgs> {
-  return transformEncoder(
-    getStructEncoder([['discriminator', fixEncoderSize(getBytesEncoder(), 8)]]),
-    (value) => ({ ...value, discriminator: GREET_DISCRIMINATOR })
-  );
+  return transformEncoder(getStructEncoder([["discriminator", fixEncoderSize(getBytesEncoder(), 8)]]), value => ({
+    ...value,
+    discriminator: GREET_DISCRIMINATOR,
+  }));
 }
 
 export function getGreetInstructionDataDecoder(): FixedSizeDecoder<GreetInstructionData> {
-  return getStructDecoder([
-    ['discriminator', fixDecoderSize(getBytesDecoder(), 8)],
-  ]);
+  return getStructDecoder([["discriminator", fixDecoderSize(getBytesDecoder(), 8)]]);
 }
 
-export function getGreetInstructionDataCodec(): FixedSizeCodec<
-  GreetInstructionDataArgs,
-  GreetInstructionData
-> {
-  return combineCodec(
-    getGreetInstructionDataEncoder(),
-    getGreetInstructionDataDecoder()
-  );
+export function getGreetInstructionDataCodec(): FixedSizeCodec<GreetInstructionDataArgs, GreetInstructionData> {
+  return combineCodec(getGreetInstructionDataEncoder(), getGreetInstructionDataDecoder());
 }
 
 export type GreetInput = {};
 
-export function getGreetInstruction<
-  TProgramAddress extends Address = typeof LOTTERY_APP_PROGRAM_ADDRESS,
->(config?: {
+export function getGreetInstruction<TProgramAddress extends Address = typeof LOTTERY_APP_PROGRAM_ADDRESS>(config?: {
   programAddress?: TProgramAddress;
 }): GreetInstruction<TProgramAddress> {
   // Program address.
@@ -87,15 +73,13 @@ export function getGreetInstruction<
   return instruction;
 }
 
-export type ParsedGreetInstruction<
-  TProgram extends string = typeof LOTTERY_APP_PROGRAM_ADDRESS,
-> = {
+export type ParsedGreetInstruction<TProgram extends string = typeof LOTTERY_APP_PROGRAM_ADDRESS> = {
   programAddress: Address<TProgram>;
   data: GreetInstructionData;
 };
 
 export function parseGreetInstruction<TProgram extends string>(
-  instruction: Instruction<TProgram> & InstructionWithData<ReadonlyUint8Array>
+  instruction: Instruction<TProgram> & InstructionWithData<ReadonlyUint8Array>,
 ): ParsedGreetInstruction<TProgram> {
   return {
     programAddress: instruction.programAddress,

@@ -1,23 +1,23 @@
 // Here we export some useful types and functions for interacting with the Anchor program.
-import { address } from 'gill'
-import { SolanaClusterId } from '@wallet-ui/react'
-import { LOTTERY_APP_PROGRAM_ADDRESS } from './client/js'
-import LotteryappIDL from '../target/idl/lottery_app.json'
+import { address } from "gill";
+import { SolanaClusterId } from "@wallet-ui/react";
+import { LOTTERY_APP_PROGRAM_ADDRESS } from "./client/js";
+import LotteryappIDL from "../target/idl/lottery_app.json";
 
 // Re-export the generated IDL and type
-export { LotteryappIDL }
+export { LotteryappIDL };
 
 // This is a helper function to get the program ID for the Lotteryapp program depending on the cluster.
 export function getLotteryappProgramId(cluster: SolanaClusterId) {
   switch (cluster) {
-    case 'solana:devnet':
-    case 'solana:testnet':
+    case "solana:devnet":
+    case "solana:testnet":
       // This is the program ID for the Lotteryapp program on devnet and testnet.
-      return address('6z68wfurCMYkZG51s1Et9BJEd9nJGUusjHXNt4dGbNNF')
-    case 'solana:mainnet':
+      return address("6z68wfurCMYkZG51s1Et9BJEd9nJGUusjHXNt4dGbNNF");
+    case "solana:mainnet":
     default:
-      return LOTTERY_APP_PROGRAM_ADDRESS
+      return LOTTERY_APP_PROGRAM_ADDRESS;
   }
 }
 
-export * from './client/js'
+export * from "./client/js";

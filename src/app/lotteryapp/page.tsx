@@ -1,7 +1,7 @@
-'use client'
+"use client";
 
-import LotteryappFeature from '@/components/lotteryapp/lotteryapp-feature'
+import LotteryappFeature from "@/components/lotteryapp/lotteryapp-feature";
 
 export default function Page() {
-  return <LotteryappFeature />
+  return <LotteryappFeature />;
 }

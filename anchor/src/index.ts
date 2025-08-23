@@ -1,1 +1,1 @@
-export * from './lotteryapp-exports'
+export * from "./lotteryapp-exports";

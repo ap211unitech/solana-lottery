@@ -5,28 +5,19 @@
  * IDL can be found at `target/idl/lottery_app.json`.
  */
 export type LotteryApp = {
-  "address": "JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H",
-  "metadata": {
-    "name": "lotteryApp",
-    "version": "0.1.0",
-    "spec": "0.1.0",
-    "description": "Created with Anchor"
-  },
-  "instructions": [
+  address: "JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H";
+  metadata: {
+    name: "lotteryApp";
+    version: "0.1.0";
+    spec: "0.1.0";
+    description: "Created with Anchor";
+  };
+  instructions: [
     {
-      "name": "greet",
-      "discriminator": [
-        203,
-        194,
-        3,
-        150,
-        228,
-        58,
-        181,
-        62
-      ],
-      "accounts": [],
-      "args": []
-    }
-  ]
+      name: "greet";
+      discriminator: [203, 194, 3, 150, 228, 58, 181, 62];
+      accounts: [];
+      args: [];
+    },
+  ];
 };

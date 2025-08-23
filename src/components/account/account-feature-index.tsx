@@ -1,12 +1,13 @@
-import { ReactNode } from 'react'
-import { useWalletUi } from '@wallet-ui/react'
-import { WalletButton } from '@/components/solana/solana-provider'
+import { useWalletUi } from "@wallet-ui/react";
+import { ReactNode } from "react";
 
-export default function AccountFeatureIndex({ redirect }: { redirect: (path: string) => ReactNode }) {
-  const { account } = useWalletUi()
+import { WalletButton } from "@/components/solana/solana-provider";
+
+export default function AccountFeatureIndex({ redirect }: { redirect: (_path: string) => ReactNode }) {
+  const { account } = useWalletUi();
 
   if (account) {
-    return redirect(`/account/${account.address.toString()}`)
+    return redirect(`/account/${account.address.toString()}`);
   }
 
   return (
@@ -15,5 +16,5 @@ export default function AccountFeatureIndex({ redirect }: { redirect: (path: str
         <WalletButton />
       </div>
     </div>
-  )
+  );
 }

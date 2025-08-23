@@ -1,7 +1,7 @@
-import { UiWalletAccount, useWalletAccountTransactionSendingSigner, useWalletUi } from '@wallet-ui/react'
+import { UiWalletAccount, useWalletAccountTransactionSendingSigner, useWalletUi } from "@wallet-ui/react";
 
 export function useWalletUiSigner() {
-  const { account, cluster } = useWalletUi()
+  const { account, cluster } = useWalletUi();
 
-  return useWalletAccountTransactionSendingSigner(account as UiWalletAccount, cluster.id)
+  return useWalletAccountTransactionSendingSigner(account as UiWalletAccount, cluster.id);
 }
