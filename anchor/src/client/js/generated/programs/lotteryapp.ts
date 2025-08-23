@@ -15,16 +15,16 @@ import {
 } from 'gill';
 import { type ParsedGreetInstruction } from '../instructions';
 
-export const LOTTERYAPP_PROGRAM_ADDRESS =
+export const LOTTERY_APP_PROGRAM_ADDRESS =
   'JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H' as Address<'JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H'>;
 
-export enum LotteryappInstruction {
+export enum LotteryAppInstruction {
   Greet,
 }
 
-export function identifyLotteryappInstruction(
+export function identifyLotteryAppInstruction(
   instruction: { data: ReadonlyUint8Array } | ReadonlyUint8Array
-): LotteryappInstruction {
+): LotteryAppInstruction {
   const data = 'data' in instruction ? instruction.data : instruction;
   if (
     containsBytes(
@@ -35,15 +35,15 @@ export function identifyLotteryappInstruction(
       0
     )
   ) {
-    return LotteryappInstruction.Greet;
+    return LotteryAppInstruction.Greet;
   }
   throw new Error(
-    'The provided instruction could not be identified as a lotteryapp instruction.'
+    'The provided instruction could not be identified as a lotteryApp instruction.'
   );
 }
 
-export type ParsedLotteryappInstruction<
+export type ParsedLotteryAppInstruction<
   TProgram extends string = 'JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H',
 > = {
-  instructionType: LotteryappInstruction.Greet;
+  instructionType: LotteryAppInstruction.Greet;
 } & ParsedGreetInstruction<TProgram>;

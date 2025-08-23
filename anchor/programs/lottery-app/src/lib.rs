@@ -3,7 +3,7 @@ use anchor_lang::prelude::*;
 declare_id!("JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H");
 
 #[program]
-pub mod lotteryapp {
+pub mod lottery_app {
     use super::*;
 
     pub fn greet(_ctx: Context<Initialize>) -> Result<()> {

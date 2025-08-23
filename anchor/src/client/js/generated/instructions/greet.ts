@@ -25,7 +25,7 @@ import {
   type InstructionWithData,
   type ReadonlyUint8Array,
 } from 'gill';
-import { LOTTERYAPP_PROGRAM_ADDRESS } from '../programs';
+import { LOTTERY_APP_PROGRAM_ADDRESS } from '../programs';
 
 export const GREET_DISCRIMINATOR = new Uint8Array([
   203, 194, 3, 150, 228, 58, 181, 62,
@@ -36,7 +36,7 @@ export function getGreetDiscriminatorBytes() {
 }
 
 export type GreetInstruction<
-  TProgram extends string = typeof LOTTERYAPP_PROGRAM_ADDRESS,
+  TProgram extends string = typeof LOTTERY_APP_PROGRAM_ADDRESS,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -72,12 +72,12 @@ export function getGreetInstructionDataCodec(): FixedSizeCodec<
 export type GreetInput = {};
 
 export function getGreetInstruction<
-  TProgramAddress extends Address = typeof LOTTERYAPP_PROGRAM_ADDRESS,
+  TProgramAddress extends Address = typeof LOTTERY_APP_PROGRAM_ADDRESS,
 >(config?: {
   programAddress?: TProgramAddress;
 }): GreetInstruction<TProgramAddress> {
   // Program address.
-  const programAddress = config?.programAddress ?? LOTTERYAPP_PROGRAM_ADDRESS;
+  const programAddress = config?.programAddress ?? LOTTERY_APP_PROGRAM_ADDRESS;
 
   const instruction = {
     programAddress,
@@ -88,7 +88,7 @@ export function getGreetInstruction<
 }
 
 export type ParsedGreetInstruction<
-  TProgram extends string = typeof LOTTERYAPP_PROGRAM_ADDRESS,
+  TProgram extends string = typeof LOTTERY_APP_PROGRAM_ADDRESS,
 > = {
   programAddress: Address<TProgram>;
   data: GreetInstructionData;

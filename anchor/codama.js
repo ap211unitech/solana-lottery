@@ -2,5 +2,5 @@ import { createCodamaConfig } from 'gill'
 
 export default createCodamaConfig({
   clientJs: 'anchor/src/client/js/generated',
-  idl: 'target/idl/lotteryapp.json',
+  idl: 'target/idl/lottery_app.json',
 })
