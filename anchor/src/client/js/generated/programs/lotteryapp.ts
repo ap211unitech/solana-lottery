@@ -6,23 +6,44 @@
  * @see https://github.com/codama-idl/codama
  */
 
-import { containsBytes, fixEncoderSize, getBytesEncoder, type Address, type ReadonlyUint8Array } from "gill";
-import { type ParsedGreetInstruction } from "../instructions";
+import {
+  containsBytes,
+  fixEncoderSize,
+  getBytesEncoder,
+  type Address,
+  type ReadonlyUint8Array,
+} from 'gill';
+import { type ParsedGreetInstruction } from '../instructions';
 
-export const LOTTERY_APP_PROGRAM_ADDRESS = "JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H" as Address<"JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H">;
+export const LOTTERY_APP_PROGRAM_ADDRESS =
+  'JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H' as Address<'JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H'>;
 
 export enum LotteryAppInstruction {
   Greet,
 }
 
-export function identifyLotteryAppInstruction(instruction: { data: ReadonlyUint8Array } | ReadonlyUint8Array): LotteryAppInstruction {
-  const data = "data" in instruction ? instruction.data : instruction;
-  if (containsBytes(data, fixEncoderSize(getBytesEncoder(), 8).encode(new Uint8Array([203, 194, 3, 150, 228, 58, 181, 62])), 0)) {
+export function identifyLotteryAppInstruction(
+  instruction: { data: ReadonlyUint8Array } | ReadonlyUint8Array
+): LotteryAppInstruction {
+  const data = 'data' in instruction ? instruction.data : instruction;
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([203, 194, 3, 150, 228, 58, 181, 62])
+      ),
+      0
+    )
+  ) {
     return LotteryAppInstruction.Greet;
   }
-  throw new Error("The provided instruction could not be identified as a lotteryApp instruction.");
+  throw new Error(
+    'The provided instruction could not be identified as a lotteryApp instruction.'
+  );
 }
 
-export type ParsedLotteryAppInstruction<TProgram extends string = "JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H"> = {
+export type ParsedLotteryAppInstruction<
+  TProgram extends string = 'JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H',
+> = {
   instructionType: LotteryAppInstruction.Greet;
 } & ParsedGreetInstruction<TProgram>;
