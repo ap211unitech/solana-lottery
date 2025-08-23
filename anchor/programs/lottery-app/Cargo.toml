@@ -1,12 +1,21 @@
+[lints.rust]
+ambiguous_glob_reexports = "allow"
+unexpected_cfgs = { level = "allow", check-cfg = [
+    'cfg(custom_heap)',
+    'cfg(custom_panic)',
+    'cfg(anchor_debug)',
+    'cfg(solana)',
+] }
+
 [package]
-name = "lotteryapp"
+name = "lottery-app"
 version = "0.1.0"
 description = "Created with Anchor"
 edition = "2021"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "lotteryapp"
+name = "lottery_app"
 
 [features]
 default = []
@@ -19,4 +28,3 @@ idl-build = ["anchor-lang/idl-build"]
 
 [dependencies]
 anchor-lang = "0.31.1"
-

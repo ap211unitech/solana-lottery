@@ -4,7 +4,7 @@ import { getGreetInstruction } from "../src";
 import { loadKeypairSignerFromFile } from "gill/node";
 
 const { rpc, sendAndConfirmTransaction } = createSolanaClient({ urlOrMoniker: process.env.ANCHOR_PROVIDER_URL! });
-describe("lotteryapp", () => {
+describe("Lottery App", () => {
   let payer: KeyPairSigner;
 
   beforeAll(async () => {
