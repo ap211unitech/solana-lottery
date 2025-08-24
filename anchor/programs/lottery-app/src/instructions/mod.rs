@@ -1,3 +1,3 @@
-pub mod initialize_lottery;
+pub mod initialize_config;
 
-pub use initialize_lottery::*;
+pub use initialize_config::*;

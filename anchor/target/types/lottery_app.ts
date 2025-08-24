@@ -14,16 +14,16 @@ export type LotteryApp = {
   },
   "instructions": [
     {
-      "name": "initializeLottery",
+      "name": "initializeConfig",
       "discriminator": [
-        113,
-        199,
-        243,
-        247,
-        73,
-        217,
-        33,
-        11
+        208,
+        127,
+        21,
+        1,
+        194,
+        190,
+        196,
+        70
       ],
       "accounts": [
         {

@@ -42,17 +42,17 @@ import {
   type ResolvedAccount,
 } from '../shared';
 
-export const INITIALIZE_LOTTERY_DISCRIMINATOR = new Uint8Array([
-  113, 199, 243, 247, 73, 217, 33, 11,
+export const INITIALIZE_CONFIG_DISCRIMINATOR = new Uint8Array([
+  208, 127, 21, 1, 194, 190, 196, 70,
 ]);
 
-export function getInitializeLotteryDiscriminatorBytes() {
+export function getInitializeConfigDiscriminatorBytes() {
   return fixEncoderSize(getBytesEncoder(), 8).encode(
-    INITIALIZE_LOTTERY_DISCRIMINATOR
+    INITIALIZE_CONFIG_DISCRIMINATOR
   );
 }
 
-export type InitializeLotteryInstruction<
+export type InitializeConfigInstruction<
   TProgram extends string = typeof LOTTERY_APP_PROGRAM_ADDRESS,
   TAccountSigner extends string | AccountMeta<string> = string,
   TAccountLottery extends string | AccountMeta<string> = string,
@@ -78,7 +78,7 @@ export type InitializeLotteryInstruction<
     ]
   >;
 
-export type InitializeLotteryInstructionData = {
+export type InitializeConfigInstructionData = {
   discriminator: ReadonlyUint8Array;
   lotteryId: bigint;
   startTime: bigint;
@@ -86,14 +86,14 @@ export type InitializeLotteryInstructionData = {
   ticketPrice: bigint;
 };
 
-export type InitializeLotteryInstructionDataArgs = {
+export type InitializeConfigInstructionDataArgs = {
   lotteryId: number | bigint;
   startTime: number | bigint;
   endTime: number | bigint;
   ticketPrice: number | bigint;
 };
 
-export function getInitializeLotteryInstructionDataEncoder(): FixedSizeEncoder<InitializeLotteryInstructionDataArgs> {
+export function getInitializeConfigInstructionDataEncoder(): FixedSizeEncoder<InitializeConfigInstructionDataArgs> {
   return transformEncoder(
     getStructEncoder([
       ['discriminator', fixEncoderSize(getBytesEncoder(), 8)],
@@ -102,11 +102,11 @@ export function getInitializeLotteryInstructionDataEncoder(): FixedSizeEncoder<I
       ['endTime', getU64Encoder()],
       ['ticketPrice', getU64Encoder()],
     ]),
-    (value) => ({ ...value, discriminator: INITIALIZE_LOTTERY_DISCRIMINATOR })
+    (value) => ({ ...value, discriminator: INITIALIZE_CONFIG_DISCRIMINATOR })
   );
 }
 
-export function getInitializeLotteryInstructionDataDecoder(): FixedSizeDecoder<InitializeLotteryInstructionData> {
+export function getInitializeConfigInstructionDataDecoder(): FixedSizeDecoder<InitializeConfigInstructionData> {
   return getStructDecoder([
     ['discriminator', fixDecoderSize(getBytesDecoder(), 8)],
     ['lotteryId', getU64Decoder()],
@@ -116,17 +116,17 @@ export function getInitializeLotteryInstructionDataDecoder(): FixedSizeDecoder<I
   ]);
 }
 
-export function getInitializeLotteryInstructionDataCodec(): FixedSizeCodec<
-  InitializeLotteryInstructionDataArgs,
-  InitializeLotteryInstructionData
+export function getInitializeConfigInstructionDataCodec(): FixedSizeCodec<
+  InitializeConfigInstructionDataArgs,
+  InitializeConfigInstructionData
 > {
   return combineCodec(
-    getInitializeLotteryInstructionDataEncoder(),
-    getInitializeLotteryInstructionDataDecoder()
+    getInitializeConfigInstructionDataEncoder(),
+    getInitializeConfigInstructionDataDecoder()
   );
 }
 
-export type InitializeLotteryAsyncInput<
+export type InitializeConfigAsyncInput<
   TAccountSigner extends string = string,
   TAccountLottery extends string = string,
   TAccountSystemProgram extends string = string,
@@ -134,26 +134,26 @@ export type InitializeLotteryAsyncInput<
   signer: TransactionSigner<TAccountSigner>;
   lottery?: Address<TAccountLottery>;
   systemProgram?: Address<TAccountSystemProgram>;
-  lotteryId: InitializeLotteryInstructionDataArgs['lotteryId'];
-  startTime: InitializeLotteryInstructionDataArgs['startTime'];
-  endTime: InitializeLotteryInstructionDataArgs['endTime'];
-  ticketPrice: InitializeLotteryInstructionDataArgs['ticketPrice'];
+  lotteryId: InitializeConfigInstructionDataArgs['lotteryId'];
+  startTime: InitializeConfigInstructionDataArgs['startTime'];
+  endTime: InitializeConfigInstructionDataArgs['endTime'];
+  ticketPrice: InitializeConfigInstructionDataArgs['ticketPrice'];
 };
 
-export async function getInitializeLotteryInstructionAsync<
+export async function getInitializeConfigInstructionAsync<
   TAccountSigner extends string,
   TAccountLottery extends string,
   TAccountSystemProgram extends string,
   TProgramAddress extends Address = typeof LOTTERY_APP_PROGRAM_ADDRESS,
 >(
-  input: InitializeLotteryAsyncInput<
+  input: InitializeConfigAsyncInput<
     TAccountSigner,
     TAccountLottery,
     TAccountSystemProgram
   >,
   config?: { programAddress?: TProgramAddress }
 ): Promise<
-  InitializeLotteryInstruction<
+  InitializeConfigInstruction<
     TProgramAddress,
     TAccountSigner,
     TAccountLottery,
@@ -203,10 +203,10 @@ export async function getInitializeLotteryInstructionAsync<
       getAccountMeta(accounts.systemProgram),
     ],
     programAddress,
-    data: getInitializeLotteryInstructionDataEncoder().encode(
-      args as InitializeLotteryInstructionDataArgs
+    data: getInitializeConfigInstructionDataEncoder().encode(
+      args as InitializeConfigInstructionDataArgs
     ),
-  } as InitializeLotteryInstruction<
+  } as InitializeConfigInstruction<
     TProgramAddress,
     TAccountSigner,
     TAccountLottery,
@@ -216,7 +216,7 @@ export async function getInitializeLotteryInstructionAsync<
   return instruction;
 }
 
-export type InitializeLotteryInput<
+export type InitializeConfigInput<
   TAccountSigner extends string = string,
   TAccountLottery extends string = string,
   TAccountSystemProgram extends string = string,
@@ -224,25 +224,25 @@ export type InitializeLotteryInput<
   signer: TransactionSigner<TAccountSigner>;
   lottery: Address<TAccountLottery>;
   systemProgram?: Address<TAccountSystemProgram>;
-  lotteryId: InitializeLotteryInstructionDataArgs['lotteryId'];
-  startTime: InitializeLotteryInstructionDataArgs['startTime'];
-  endTime: InitializeLotteryInstructionDataArgs['endTime'];
-  ticketPrice: InitializeLotteryInstructionDataArgs['ticketPrice'];
+  lotteryId: InitializeConfigInstructionDataArgs['lotteryId'];
+  startTime: InitializeConfigInstructionDataArgs['startTime'];
+  endTime: InitializeConfigInstructionDataArgs['endTime'];
+  ticketPrice: InitializeConfigInstructionDataArgs['ticketPrice'];
 };
 
-export function getInitializeLotteryInstruction<
+export function getInitializeConfigInstruction<
   TAccountSigner extends string,
   TAccountLottery extends string,
   TAccountSystemProgram extends string,
   TProgramAddress extends Address = typeof LOTTERY_APP_PROGRAM_ADDRESS,
 >(
-  input: InitializeLotteryInput<
+  input: InitializeConfigInput<
     TAccountSigner,
     TAccountLottery,
     TAccountSystemProgram
   >,
   config?: { programAddress?: TProgramAddress }
-): InitializeLotteryInstruction<
+): InitializeConfigInstruction<
   TProgramAddress,
   TAccountSigner,
   TAccountLottery,
@@ -279,10 +279,10 @@ export function getInitializeLotteryInstruction<
       getAccountMeta(accounts.systemProgram),
     ],
     programAddress,
-    data: getInitializeLotteryInstructionDataEncoder().encode(
-      args as InitializeLotteryInstructionDataArgs
+    data: getInitializeConfigInstructionDataEncoder().encode(
+      args as InitializeConfigInstructionDataArgs
     ),
-  } as InitializeLotteryInstruction<
+  } as InitializeConfigInstruction<
     TProgramAddress,
     TAccountSigner,
     TAccountLottery,
@@ -292,7 +292,7 @@ export function getInitializeLotteryInstruction<
   return instruction;
 }
 
-export type ParsedInitializeLotteryInstruction<
+export type ParsedInitializeConfigInstruction<
   TProgram extends string = typeof LOTTERY_APP_PROGRAM_ADDRESS,
   TAccountMetas extends readonly AccountMeta[] = readonly AccountMeta[],
 > = {
@@ -302,17 +302,17 @@ export type ParsedInitializeLotteryInstruction<
     lottery: TAccountMetas[1];
     systemProgram: TAccountMetas[2];
   };
-  data: InitializeLotteryInstructionData;
+  data: InitializeConfigInstructionData;
 };
 
-export function parseInitializeLotteryInstruction<
+export function parseInitializeConfigInstruction<
   TProgram extends string,
   TAccountMetas extends readonly AccountMeta[],
 >(
   instruction: Instruction<TProgram> &
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>
-): ParsedInitializeLotteryInstruction<TProgram, TAccountMetas> {
+): ParsedInitializeConfigInstruction<TProgram, TAccountMetas> {
   if (instruction.accounts.length < 3) {
     // TODO: Coded error.
     throw new Error('Not enough accounts');
@@ -330,6 +330,6 @@ export function parseInitializeLotteryInstruction<
       lottery: getNextAccount(),
       systemProgram: getNextAccount(),
     },
-    data: getInitializeLotteryInstructionDataDecoder().decode(instruction.data),
+    data: getInitializeConfigInstructionDataDecoder().decode(instruction.data),
   };
 }

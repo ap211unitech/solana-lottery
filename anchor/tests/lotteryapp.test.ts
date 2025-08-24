@@ -3,7 +3,7 @@ import { expect, beforeAll } from "vitest";
 import { createSolanaClient, KeyPairSigner, LAMPORTS_PER_SOL, getProgramDerivedAddress, getAddressEncoder } from "gill";
 import { loadKeypairSignerFromFile } from "gill/node";
 
-import { fetchTokenLotteryConfig, getInitializeLotteryInstruction, getLotteryappProgramId } from "../src";
+import { fetchTokenLotteryConfig, getInitializeConfigInstruction, getLotteryappProgramId } from "../src";
 import { sendAndConfirm } from "./utils";
 
 const programAddress = getLotteryappProgramId("solana:localnet");
@@ -21,7 +21,7 @@ describe("Lottery App", () => {
     payer = await loadKeypairSignerFromFile(process.env.ANCHOR_WALLET!);
   });
 
-  it("Should run the program and initialize the lottery", async () => {
+  it("Should initialize the lottery config", async () => {
     const addressEncoder = getAddressEncoder();
 
     const [lottery_pda] = await getProgramDerivedAddress({
@@ -29,7 +29,7 @@ describe("Lottery App", () => {
       seeds: [Buffer.from("lottery"), lotteryId.toArrayLike(Buffer, "le", 8), addressEncoder.encode(payer.address)],
     });
 
-    const ix = getInitializeLotteryInstruction({
+    const ix = getInitializeConfigInstruction({
       lotteryId,
       startTime,
       endTime,

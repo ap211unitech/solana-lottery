@@ -2,8 +2,8 @@ use anchor_lang::prelude::*;
 
 use crate::{constants::ANCHOR_DESCRIMINATOR_SIZE, states::lottery::TokenLotteryConfig};
 
-pub fn initialize_lottery(
-    ctx: Context<InitializeLottery>,
+pub fn initialize_config(
+    ctx: Context<InitializeConfig>,
     lottery_id: u64,
     start_time: u64,
     end_time: u64,
@@ -27,7 +27,7 @@ pub fn initialize_lottery(
 
 #[derive(Accounts)]
 #[instruction(lottery_id: u64)]
-pub struct InitializeLottery<'info> {
+pub struct InitializeConfig<'info> {
     #[account(mut)]
     pub signer: Signer<'info>,
 
