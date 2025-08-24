@@ -3,6 +3,7 @@
 use anchor_lang::prelude::*;
 
 mod constants;
+mod errors;
 mod instructions;
 mod states;
 
@@ -31,5 +32,9 @@ pub mod lottery_app {
         uri: String,
     ) -> Result<()> {
         instructions::initialize_lottery(ctx, name, symbol, uri)
+    }
+
+    pub fn buy_ticket(ctx: Context<BuyLotteryTicket>) -> Result<()> {
+        instructions::buy_lottery_ticket(ctx)
     }
 }
