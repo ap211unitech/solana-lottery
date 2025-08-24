@@ -63,8 +63,12 @@ export type InitializeLotteryInstruction<
   TAccountLotteryCollectionTokenAccount extends
     | string
     | AccountMeta<string> = string,
-  TAccountMetadata extends string | AccountMeta<string> = string,
-  TAccountMasterEdition extends string | AccountMeta<string> = string,
+  TAccountLotteryCollectionMetadata extends
+    | string
+    | AccountMeta<string> = string,
+  TAccountLotteryCollectionMasterEdition extends
+    | string
+    | AccountMeta<string> = string,
   TAccountTokenMetadataProgram extends
     | string
     | AccountMeta<string> = 'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s',
@@ -95,12 +99,12 @@ export type InitializeLotteryInstruction<
       TAccountLotteryCollectionTokenAccount extends string
         ? WritableAccount<TAccountLotteryCollectionTokenAccount>
         : TAccountLotteryCollectionTokenAccount,
-      TAccountMetadata extends string
-        ? WritableAccount<TAccountMetadata>
-        : TAccountMetadata,
-      TAccountMasterEdition extends string
-        ? WritableAccount<TAccountMasterEdition>
-        : TAccountMasterEdition,
+      TAccountLotteryCollectionMetadata extends string
+        ? WritableAccount<TAccountLotteryCollectionMetadata>
+        : TAccountLotteryCollectionMetadata,
+      TAccountLotteryCollectionMasterEdition extends string
+        ? WritableAccount<TAccountLotteryCollectionMasterEdition>
+        : TAccountLotteryCollectionMasterEdition,
       TAccountTokenMetadataProgram extends string
         ? ReadonlyAccount<TAccountTokenMetadataProgram>
         : TAccountTokenMetadataProgram,
@@ -166,8 +170,8 @@ export type InitializeLotteryAsyncInput<
   TAccountLotteryConfig extends string = string,
   TAccountLotteryCollection extends string = string,
   TAccountLotteryCollectionTokenAccount extends string = string,
-  TAccountMetadata extends string = string,
-  TAccountMasterEdition extends string = string,
+  TAccountLotteryCollectionMetadata extends string = string,
+  TAccountLotteryCollectionMasterEdition extends string = string,
   TAccountTokenMetadataProgram extends string = string,
   TAccountTokenProgram extends string = string,
   TAccountSystemProgram extends string = string,
@@ -177,8 +181,8 @@ export type InitializeLotteryAsyncInput<
   lotteryConfig: Address<TAccountLotteryConfig>;
   lotteryCollection: Address<TAccountLotteryCollection>;
   lotteryCollectionTokenAccount: Address<TAccountLotteryCollectionTokenAccount>;
-  metadata?: Address<TAccountMetadata>;
-  masterEdition?: Address<TAccountMasterEdition>;
+  lotteryCollectionMetadata?: Address<TAccountLotteryCollectionMetadata>;
+  lotteryCollectionMasterEdition?: Address<TAccountLotteryCollectionMasterEdition>;
   tokenMetadataProgram?: Address<TAccountTokenMetadataProgram>;
   tokenProgram?: Address<TAccountTokenProgram>;
   systemProgram?: Address<TAccountSystemProgram>;
@@ -193,8 +197,8 @@ export async function getInitializeLotteryInstructionAsync<
   TAccountLotteryConfig extends string,
   TAccountLotteryCollection extends string,
   TAccountLotteryCollectionTokenAccount extends string,
-  TAccountMetadata extends string,
-  TAccountMasterEdition extends string,
+  TAccountLotteryCollectionMetadata extends string,
+  TAccountLotteryCollectionMasterEdition extends string,
   TAccountTokenMetadataProgram extends string,
   TAccountTokenProgram extends string,
   TAccountSystemProgram extends string,
@@ -206,8 +210,8 @@ export async function getInitializeLotteryInstructionAsync<
     TAccountLotteryConfig,
     TAccountLotteryCollection,
     TAccountLotteryCollectionTokenAccount,
-    TAccountMetadata,
-    TAccountMasterEdition,
+    TAccountLotteryCollectionMetadata,
+    TAccountLotteryCollectionMasterEdition,
     TAccountTokenMetadataProgram,
     TAccountTokenProgram,
     TAccountSystemProgram,
@@ -221,8 +225,8 @@ export async function getInitializeLotteryInstructionAsync<
     TAccountLotteryConfig,
     TAccountLotteryCollection,
     TAccountLotteryCollectionTokenAccount,
-    TAccountMetadata,
-    TAccountMasterEdition,
+    TAccountLotteryCollectionMetadata,
+    TAccountLotteryCollectionMasterEdition,
     TAccountTokenMetadataProgram,
     TAccountTokenProgram,
     TAccountSystemProgram,
@@ -244,8 +248,14 @@ export async function getInitializeLotteryInstructionAsync<
       value: input.lotteryCollectionTokenAccount ?? null,
       isWritable: true,
     },
-    metadata: { value: input.metadata ?? null, isWritable: true },
-    masterEdition: { value: input.masterEdition ?? null, isWritable: true },
+    lotteryCollectionMetadata: {
+      value: input.lotteryCollectionMetadata ?? null,
+      isWritable: true,
+    },
+    lotteryCollectionMasterEdition: {
+      value: input.lotteryCollectionMasterEdition ?? null,
+      isWritable: true,
+    },
     tokenMetadataProgram: {
       value: input.tokenMetadataProgram ?? null,
       isWritable: false,
@@ -267,8 +277,8 @@ export async function getInitializeLotteryInstructionAsync<
     accounts.tokenMetadataProgram.value =
       'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s' as Address<'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s'>;
   }
-  if (!accounts.metadata.value) {
-    accounts.metadata.value = await getProgramDerivedAddress({
+  if (!accounts.lotteryCollectionMetadata.value) {
+    accounts.lotteryCollectionMetadata.value = await getProgramDerivedAddress({
       programAddress:
         'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s' as Address<'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s'>,
       seeds: [
@@ -284,25 +294,26 @@ export async function getInitializeLotteryInstructionAsync<
       ],
     });
   }
-  if (!accounts.masterEdition.value) {
-    accounts.masterEdition.value = await getProgramDerivedAddress({
-      programAddress:
-        'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s' as Address<'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s'>,
-      seeds: [
-        getBytesEncoder().encode(
-          new Uint8Array([109, 101, 116, 97, 100, 97, 116, 97])
-        ),
-        getAddressEncoder().encode(
-          expectAddress(accounts.tokenMetadataProgram.value)
-        ),
-        getAddressEncoder().encode(
-          expectAddress(accounts.lotteryCollection.value)
-        ),
-        getBytesEncoder().encode(
-          new Uint8Array([101, 100, 105, 116, 105, 111, 110])
-        ),
-      ],
-    });
+  if (!accounts.lotteryCollectionMasterEdition.value) {
+    accounts.lotteryCollectionMasterEdition.value =
+      await getProgramDerivedAddress({
+        programAddress:
+          'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s' as Address<'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s'>,
+        seeds: [
+          getBytesEncoder().encode(
+            new Uint8Array([109, 101, 116, 97, 100, 97, 116, 97])
+          ),
+          getAddressEncoder().encode(
+            expectAddress(accounts.tokenMetadataProgram.value)
+          ),
+          getAddressEncoder().encode(
+            expectAddress(accounts.lotteryCollection.value)
+          ),
+          getBytesEncoder().encode(
+            new Uint8Array([101, 100, 105, 116, 105, 111, 110])
+          ),
+        ],
+      });
   }
   if (!accounts.tokenProgram.value) {
     accounts.tokenProgram.value =
@@ -324,8 +335,8 @@ export async function getInitializeLotteryInstructionAsync<
       getAccountMeta(accounts.lotteryConfig),
       getAccountMeta(accounts.lotteryCollection),
       getAccountMeta(accounts.lotteryCollectionTokenAccount),
-      getAccountMeta(accounts.metadata),
-      getAccountMeta(accounts.masterEdition),
+      getAccountMeta(accounts.lotteryCollectionMetadata),
+      getAccountMeta(accounts.lotteryCollectionMasterEdition),
       getAccountMeta(accounts.tokenMetadataProgram),
       getAccountMeta(accounts.tokenProgram),
       getAccountMeta(accounts.systemProgram),
@@ -341,8 +352,8 @@ export async function getInitializeLotteryInstructionAsync<
     TAccountLotteryConfig,
     TAccountLotteryCollection,
     TAccountLotteryCollectionTokenAccount,
-    TAccountMetadata,
-    TAccountMasterEdition,
+    TAccountLotteryCollectionMetadata,
+    TAccountLotteryCollectionMasterEdition,
     TAccountTokenMetadataProgram,
     TAccountTokenProgram,
     TAccountSystemProgram,
@@ -357,8 +368,8 @@ export type InitializeLotteryInput<
   TAccountLotteryConfig extends string = string,
   TAccountLotteryCollection extends string = string,
   TAccountLotteryCollectionTokenAccount extends string = string,
-  TAccountMetadata extends string = string,
-  TAccountMasterEdition extends string = string,
+  TAccountLotteryCollectionMetadata extends string = string,
+  TAccountLotteryCollectionMasterEdition extends string = string,
   TAccountTokenMetadataProgram extends string = string,
   TAccountTokenProgram extends string = string,
   TAccountSystemProgram extends string = string,
@@ -368,8 +379,8 @@ export type InitializeLotteryInput<
   lotteryConfig: Address<TAccountLotteryConfig>;
   lotteryCollection: Address<TAccountLotteryCollection>;
   lotteryCollectionTokenAccount: Address<TAccountLotteryCollectionTokenAccount>;
-  metadata: Address<TAccountMetadata>;
-  masterEdition: Address<TAccountMasterEdition>;
+  lotteryCollectionMetadata: Address<TAccountLotteryCollectionMetadata>;
+  lotteryCollectionMasterEdition: Address<TAccountLotteryCollectionMasterEdition>;
   tokenMetadataProgram?: Address<TAccountTokenMetadataProgram>;
   tokenProgram?: Address<TAccountTokenProgram>;
   systemProgram?: Address<TAccountSystemProgram>;
@@ -384,8 +395,8 @@ export function getInitializeLotteryInstruction<
   TAccountLotteryConfig extends string,
   TAccountLotteryCollection extends string,
   TAccountLotteryCollectionTokenAccount extends string,
-  TAccountMetadata extends string,
-  TAccountMasterEdition extends string,
+  TAccountLotteryCollectionMetadata extends string,
+  TAccountLotteryCollectionMasterEdition extends string,
   TAccountTokenMetadataProgram extends string,
   TAccountTokenProgram extends string,
   TAccountSystemProgram extends string,
@@ -397,8 +408,8 @@ export function getInitializeLotteryInstruction<
     TAccountLotteryConfig,
     TAccountLotteryCollection,
     TAccountLotteryCollectionTokenAccount,
-    TAccountMetadata,
-    TAccountMasterEdition,
+    TAccountLotteryCollectionMetadata,
+    TAccountLotteryCollectionMasterEdition,
     TAccountTokenMetadataProgram,
     TAccountTokenProgram,
     TAccountSystemProgram,
@@ -411,8 +422,8 @@ export function getInitializeLotteryInstruction<
   TAccountLotteryConfig,
   TAccountLotteryCollection,
   TAccountLotteryCollectionTokenAccount,
-  TAccountMetadata,
-  TAccountMasterEdition,
+  TAccountLotteryCollectionMetadata,
+  TAccountLotteryCollectionMasterEdition,
   TAccountTokenMetadataProgram,
   TAccountTokenProgram,
   TAccountSystemProgram,
@@ -433,8 +444,14 @@ export function getInitializeLotteryInstruction<
       value: input.lotteryCollectionTokenAccount ?? null,
       isWritable: true,
     },
-    metadata: { value: input.metadata ?? null, isWritable: true },
-    masterEdition: { value: input.masterEdition ?? null, isWritable: true },
+    lotteryCollectionMetadata: {
+      value: input.lotteryCollectionMetadata ?? null,
+      isWritable: true,
+    },
+    lotteryCollectionMasterEdition: {
+      value: input.lotteryCollectionMasterEdition ?? null,
+      isWritable: true,
+    },
     tokenMetadataProgram: {
       value: input.tokenMetadataProgram ?? null,
       isWritable: false,
@@ -476,8 +493,8 @@ export function getInitializeLotteryInstruction<
       getAccountMeta(accounts.lotteryConfig),
       getAccountMeta(accounts.lotteryCollection),
       getAccountMeta(accounts.lotteryCollectionTokenAccount),
-      getAccountMeta(accounts.metadata),
-      getAccountMeta(accounts.masterEdition),
+      getAccountMeta(accounts.lotteryCollectionMetadata),
+      getAccountMeta(accounts.lotteryCollectionMasterEdition),
       getAccountMeta(accounts.tokenMetadataProgram),
       getAccountMeta(accounts.tokenProgram),
       getAccountMeta(accounts.systemProgram),
@@ -493,8 +510,8 @@ export function getInitializeLotteryInstruction<
     TAccountLotteryConfig,
     TAccountLotteryCollection,
     TAccountLotteryCollectionTokenAccount,
-    TAccountMetadata,
-    TAccountMasterEdition,
+    TAccountLotteryCollectionMetadata,
+    TAccountLotteryCollectionMasterEdition,
     TAccountTokenMetadataProgram,
     TAccountTokenProgram,
     TAccountSystemProgram,
@@ -514,8 +531,8 @@ export type ParsedInitializeLotteryInstruction<
     lotteryConfig: TAccountMetas[1];
     lotteryCollection: TAccountMetas[2];
     lotteryCollectionTokenAccount: TAccountMetas[3];
-    metadata: TAccountMetas[4];
-    masterEdition: TAccountMetas[5];
+    lotteryCollectionMetadata: TAccountMetas[4];
+    lotteryCollectionMasterEdition: TAccountMetas[5];
     tokenMetadataProgram: TAccountMetas[6];
     tokenProgram: TAccountMetas[7];
     systemProgram: TAccountMetas[8];
@@ -549,8 +566,8 @@ export function parseInitializeLotteryInstruction<
       lotteryConfig: getNextAccount(),
       lotteryCollection: getNextAccount(),
       lotteryCollectionTokenAccount: getNextAccount(),
-      metadata: getNextAccount(),
-      masterEdition: getNextAccount(),
+      lotteryCollectionMetadata: getNextAccount(),
+      lotteryCollectionMasterEdition: getNextAccount(),
       tokenMetadataProgram: getNextAccount(),
       tokenProgram: getNextAccount(),
       systemProgram: getNextAccount(),

@@ -46,7 +46,7 @@ pub fn initialize_lottery(
 
     // Create metadata account
     let accounts = CreateMetadataAccountsV3 {
-        metadata: ctx.accounts.metadata.to_account_info(),
+        metadata: ctx.accounts.lottery_collection_metadata.to_account_info(),
         mint: ctx.accounts.lottery_collection.to_account_info(),
         mint_authority: ctx.accounts.lottery_collection.to_account_info(),
         payer: ctx.accounts.signer.to_account_info(),
@@ -87,12 +87,15 @@ pub fn initialize_lottery(
     msg!("Create master edition...");
 
     let accounts = CreateMasterEditionV3 {
-        edition: ctx.accounts.master_edition.to_account_info(),
+        edition: ctx
+            .accounts
+            .lottery_collection_master_edition
+            .to_account_info(),
         mint: ctx.accounts.lottery_collection.to_account_info(),
         update_authority: ctx.accounts.lottery_collection.to_account_info(),
         mint_authority: ctx.accounts.lottery_collection.to_account_info(),
         payer: ctx.accounts.signer.to_account_info(),
-        metadata: ctx.accounts.metadata.to_account_info(),
+        metadata: ctx.accounts.lottery_collection_metadata.to_account_info(),
         token_program: ctx.accounts.token_program.to_account_info(),
         system_program: ctx.accounts.system_program.to_account_info(),
         rent: ctx.accounts.rent.to_account_info(),
@@ -111,7 +114,7 @@ pub fn initialize_lottery(
 
     let accounts = SignMetadata {
         creator: ctx.accounts.lottery_collection.to_account_info(),
-        metadata: ctx.accounts.metadata.to_account_info(),
+        metadata: ctx.accounts.lottery_collection_metadata.to_account_info(),
     };
 
     let cpi_context = CpiContext::new_with_signer(
@@ -162,7 +165,7 @@ pub struct InitializeLottery<'info> {
         seeds::program = token_metadata_program.key()
     )]
     /// CHECK: This account is checked by metadata program.
-    pub metadata: UncheckedAccount<'info>,
+    pub lottery_collection_metadata: UncheckedAccount<'info>,
 
     #[account(
         mut,
@@ -171,7 +174,7 @@ pub struct InitializeLottery<'info> {
         seeds::program = token_metadata_program.key()
     )]
     /// CHECK: This account is checked by metadata program.
-    pub master_edition: UncheckedAccount<'info>,
+    pub lottery_collection_master_edition: UncheckedAccount<'info>,
 
     pub token_metadata_program: Program<'info, Metadata>,
 

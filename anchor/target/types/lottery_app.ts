@@ -202,7 +202,7 @@ export type LotteryApp = {
           }
         },
         {
-          "name": "metadata",
+          "name": "lotteryCollectionMetadata",
           "writable": true,
           "pda": {
             "seeds": [
@@ -235,7 +235,7 @@ export type LotteryApp = {
           }
         },
         {
-          "name": "masterEdition",
+          "name": "lotteryCollectionMasterEdition",
           "writable": true,
           "pda": {
             "seeds": [

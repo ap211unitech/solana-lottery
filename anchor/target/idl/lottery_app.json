@@ -196,7 +196,7 @@
           }
         },
         {
-          "name": "metadata",
+          "name": "lottery_collection_metadata",
           "writable": true,
           "pda": {
             "seeds": [
@@ -229,7 +229,7 @@
           }
         },
         {
-          "name": "master_edition",
+          "name": "lottery_collection_master_edition",
           "writable": true,
           "pda": {
             "seeds": [
