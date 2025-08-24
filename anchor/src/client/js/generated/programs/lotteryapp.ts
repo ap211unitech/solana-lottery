@@ -13,7 +13,10 @@ import {
   type Address,
   type ReadonlyUint8Array,
 } from 'gill';
-import { type ParsedInitializeConfigInstruction } from '../instructions';
+import {
+  type ParsedInitializeConfigInstruction,
+  type ParsedInitializeLotteryInstruction,
+} from '../instructions';
 
 export const LOTTERY_APP_PROGRAM_ADDRESS =
   'GUqzFEu8aYAwqpBBAZHWKGTAVtecZw8P2CxtUuFwK5QK' as Address<'GUqzFEu8aYAwqpBBAZHWKGTAVtecZw8P2CxtUuFwK5QK'>;
@@ -44,6 +47,7 @@ export function identifyLotteryAppAccount(
 
 export enum LotteryAppInstruction {
   InitializeConfig,
+  InitializeLottery,
 }
 
 export function identifyLotteryAppInstruction(
@@ -61,6 +65,17 @@ export function identifyLotteryAppInstruction(
   ) {
     return LotteryAppInstruction.InitializeConfig;
   }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([113, 199, 243, 247, 73, 217, 33, 11])
+      ),
+      0
+    )
+  ) {
+    return LotteryAppInstruction.InitializeLottery;
+  }
   throw new Error(
     'The provided instruction could not be identified as a lotteryApp instruction.'
   );
@@ -68,6 +83,10 @@ export function identifyLotteryAppInstruction(
 
 export type ParsedLotteryAppInstruction<
   TProgram extends string = 'GUqzFEu8aYAwqpBBAZHWKGTAVtecZw8P2CxtUuFwK5QK',
-> = {
-  instructionType: LotteryAppInstruction.InitializeConfig;
-} & ParsedInitializeConfigInstruction<TProgram>;
+> =
+  | ({
+      instructionType: LotteryAppInstruction.InitializeConfig;
+    } & ParsedInitializeConfigInstruction<TProgram>)
+  | ({
+      instructionType: LotteryAppInstruction.InitializeLottery;
+    } & ParsedInitializeLotteryInstruction<TProgram>);
