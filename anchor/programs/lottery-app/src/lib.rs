@@ -23,4 +23,13 @@ pub mod lottery_app {
     ) -> Result<()> {
         instructions::initialize_config(ctx, lottery_id, start_time, end_time, ticket_price)
     }
+
+    pub fn initialize_lottery(
+        ctx: Context<InitializeLottery>,
+        name: String,
+        symbol: String,
+        uri: String,
+    ) -> Result<()> {
+        instructions::initialize_lottery(ctx, name, symbol, uri)
+    }
 }
