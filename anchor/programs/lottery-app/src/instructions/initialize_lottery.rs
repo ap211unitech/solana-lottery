@@ -22,6 +22,7 @@ pub fn initialize_lottery(
         b"lottery_collection",
         &ctx.accounts.lottery_config.lottery_id.to_le_bytes()[..],
         ctx.accounts.signer.key.as_ref(),
+        &[ctx.bumps.lottery_collection],
     ];
     let signer_seeds = [&seeds[..]];
 
@@ -133,6 +134,10 @@ pub struct InitializeLottery<'info> {
     #[account(mut)]
     pub signer: Signer<'info>,
 
+    #[account(
+        seeds = [b"lottery", lottery_config.lottery_id.to_le_bytes().as_ref(), signer.key.as_ref()],
+        bump
+    )]
     pub lottery_config: Account<'info, TokenLotteryConfig>,
 
     #[account(
@@ -148,12 +153,12 @@ pub struct InitializeLottery<'info> {
     pub lottery_collection: InterfaceAccount<'info, Mint>,
 
     #[account(
-        init,
+        init_if_needed,
         payer = signer,
         token::mint = lottery_collection,
         token::authority = lottery_collection_token_account,
         token::token_program = token_program,
-        seeds = [b"lottery_collection_associated_token", lottery_config.lottery_id.to_le_bytes().as_ref(), signer.key.as_ref()],
+        seeds = [b"lottery_collection_token_account", lottery_config.lottery_id.to_le_bytes().as_ref(), signer.key.as_ref()],
         bump
     )]
     pub lottery_collection_token_account: InterfaceAccount<'info, TokenAccount>,

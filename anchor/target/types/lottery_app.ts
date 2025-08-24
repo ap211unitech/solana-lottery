@@ -102,7 +102,32 @@ export type LotteryApp = {
           "signer": true
         },
         {
-          "name": "lotteryConfig"
+          "name": "lotteryConfig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  111,
+                  116,
+                  116,
+                  101,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lottery_config.lottery_id",
+                "account": "tokenLotteryConfig"
+              },
+              {
+                "kind": "account",
+                "path": "signer"
+              }
+            ]
+          }
         },
         {
           "name": "lotteryCollection",
@@ -171,22 +196,19 @@ export type LotteryApp = {
                   111,
                   110,
                   95,
-                  97,
-                  115,
-                  115,
-                  111,
-                  99,
-                  105,
-                  97,
-                  116,
-                  101,
-                  100,
-                  95,
                   116,
                   111,
                   107,
                   101,
-                  110
+                  110,
+                  95,
+                  97,
+                  99,
+                  99,
+                  111,
+                  117,
+                  110,
+                  116
                 ]
               },
               {
