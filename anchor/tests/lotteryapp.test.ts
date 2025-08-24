@@ -1,22 +1,13 @@
 import BN from "bn.js";
 import { expect, beforeAll } from "vitest";
-import {
-  Blockhash,
-  createSolanaClient,
-  createTransaction,
-  Instruction,
-  KeyPairSigner,
-  signTransactionMessageWithSigners,
-  LAMPORTS_PER_SOL,
-  getProgramDerivedAddress,
-  getAddressEncoder,
-} from "gill";
+import { createSolanaClient, KeyPairSigner, LAMPORTS_PER_SOL, getProgramDerivedAddress, getAddressEncoder } from "gill";
 import { loadKeypairSignerFromFile } from "gill/node";
 
 import { fetchTokenLotteryConfig, getInitializeLotteryInstruction, getLotteryappProgramId } from "../src";
+import { sendAndConfirm } from "./utils";
 
 const programAddress = getLotteryappProgramId("solana:localnet");
-const { rpc, sendAndConfirmTransaction } = createSolanaClient({ urlOrMoniker: process.env.ANCHOR_PROVIDER_URL! });
+const { rpc } = createSolanaClient({ urlOrMoniker: process.env.ANCHOR_PROVIDER_URL! });
 
 const lotteryId = new BN(1);
 const startTime = Date.now();
@@ -59,26 +50,3 @@ describe("Lottery App", () => {
     expect(lotterPdaDetails.data.authority).to.be.equal(payer.address);
   });
 });
-
-// Helper function to keep the tests DRY
-let latestBlockhash: Awaited<ReturnType<typeof getLatestBlockhash>> | undefined;
-async function getLatestBlockhash(): Promise<Readonly<{ blockhash: Blockhash; lastValidBlockHeight: bigint }>> {
-  if (latestBlockhash) {
-    return latestBlockhash;
-  }
-  return await rpc
-    .getLatestBlockhash()
-    .send()
-    .then(({ value }) => value);
-}
-
-async function sendAndConfirm({ ix, payer }: { ix: Instruction; payer: KeyPairSigner }) {
-  const tx = createTransaction({
-    feePayer: payer,
-    instructions: [ix],
-    version: "legacy",
-    latestBlockhash: await getLatestBlockhash(),
-  });
-  const signedTransaction = await signTransactionMessageWithSigners(tx);
-  return await sendAndConfirmTransaction(signedTransaction);
-}
