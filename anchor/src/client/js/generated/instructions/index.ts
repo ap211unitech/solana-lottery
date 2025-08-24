@@ -6,5 +6,6 @@
  * @see https://github.com/codama-idl/codama
  */
 
+export * from './buyTicket';
 export * from './initializeConfig';
 export * from './initializeLottery';

@@ -14,6 +14,7 @@ import {
   type ReadonlyUint8Array,
 } from 'gill';
 import {
+  type ParsedBuyTicketInstruction,
   type ParsedInitializeConfigInstruction,
   type ParsedInitializeLotteryInstruction,
 } from '../instructions';
@@ -46,6 +47,7 @@ export function identifyLotteryAppAccount(
 }
 
 export enum LotteryAppInstruction {
+  BuyTicket,
   InitializeConfig,
   InitializeLottery,
 }
@@ -54,6 +56,17 @@ export function identifyLotteryAppInstruction(
   instruction: { data: ReadonlyUint8Array } | ReadonlyUint8Array
 ): LotteryAppInstruction {
   const data = 'data' in instruction ? instruction.data : instruction;
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([11, 24, 17, 193, 168, 116, 164, 169])
+      ),
+      0
+    )
+  ) {
+    return LotteryAppInstruction.BuyTicket;
+  }
   if (
     containsBytes(
       data,
@@ -84,6 +97,9 @@ export function identifyLotteryAppInstruction(
 export type ParsedLotteryAppInstruction<
   TProgram extends string = 'GUqzFEu8aYAwqpBBAZHWKGTAVtecZw8P2CxtUuFwK5QK',
 > =
+  | ({
+      instructionType: LotteryAppInstruction.BuyTicket;
+    } & ParsedBuyTicketInstruction<TProgram>)
   | ({
       instructionType: LotteryAppInstruction.InitializeConfig;
     } & ParsedInitializeConfigInstruction<TProgram>)
