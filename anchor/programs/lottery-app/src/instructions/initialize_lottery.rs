@@ -158,7 +158,7 @@ pub struct InitializeLottery<'info> {
         token::mint = lottery_collection,
         token::authority = lottery_collection_token_account,
         token::token_program = token_program,
-        seeds = [b"lottery_collection_token_account", lottery_config.lottery_id.to_le_bytes().as_ref(), signer.key.as_ref()],
+        seeds = [b"lottery_collection_token_account", signer.key().as_ref(), lottery_collection.key().as_ref()],
         bump
     )]
     pub lottery_collection_token_account: InterfaceAccount<'info, TokenAccount>,

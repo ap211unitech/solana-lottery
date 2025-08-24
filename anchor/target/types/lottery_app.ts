@@ -213,12 +213,11 @@ export type LotteryApp = {
               },
               {
                 "kind": "account",
-                "path": "lottery_config.lottery_id",
-                "account": "tokenLotteryConfig"
+                "path": "signer"
               },
               {
                 "kind": "account",
-                "path": "signer"
+                "path": "lotteryCollection"
               }
             ]
           }

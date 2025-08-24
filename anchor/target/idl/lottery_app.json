@@ -207,12 +207,11 @@
               },
               {
                 "kind": "account",
-                "path": "lottery_config.lottery_id",
-                "account": "TokenLotteryConfig"
+                "path": "signer"
               },
               {
                 "kind": "account",
-                "path": "signer"
+                "path": "lottery_collection"
               }
             ]
           }

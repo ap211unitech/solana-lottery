@@ -180,7 +180,7 @@ export type InitializeLotteryAsyncInput<
   signer: TransactionSigner<TAccountSigner>;
   lotteryConfig: Address<TAccountLotteryConfig>;
   lotteryCollection: Address<TAccountLotteryCollection>;
-  lotteryCollectionTokenAccount: Address<TAccountLotteryCollectionTokenAccount>;
+  lotteryCollectionTokenAccount?: Address<TAccountLotteryCollectionTokenAccount>;
   lotteryCollectionMetadata?: Address<TAccountLotteryCollectionMetadata>;
   lotteryCollectionMasterEdition?: Address<TAccountLotteryCollectionMasterEdition>;
   tokenMetadataProgram?: Address<TAccountTokenMetadataProgram>;
@@ -273,6 +273,25 @@ export async function getInitializeLotteryInstructionAsync<
   const args = { ...input };
 
   // Resolve default values.
+  if (!accounts.lotteryCollectionTokenAccount.value) {
+    accounts.lotteryCollectionTokenAccount.value =
+      await getProgramDerivedAddress({
+        programAddress,
+        seeds: [
+          getBytesEncoder().encode(
+            new Uint8Array([
+              108, 111, 116, 116, 101, 114, 121, 95, 99, 111, 108, 108, 101, 99,
+              116, 105, 111, 110, 95, 116, 111, 107, 101, 110, 95, 97, 99, 99,
+              111, 117, 110, 116,
+            ])
+          ),
+          getAddressEncoder().encode(expectAddress(accounts.signer.value)),
+          getAddressEncoder().encode(
+            expectAddress(accounts.lotteryCollection.value)
+          ),
+        ],
+      });
+  }
   if (!accounts.tokenMetadataProgram.value) {
     accounts.tokenMetadataProgram.value =
       'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s' as Address<'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s'>;
