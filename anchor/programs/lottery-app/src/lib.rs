@@ -8,7 +8,7 @@ mod states;
 
 use instructions::*;
 
-declare_id!("JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H");
+declare_id!("GUqzFEu8aYAwqpBBAZHWKGTAVtecZw8P2CxtUuFwK5QK");
 
 #[program]
 pub mod lottery_app {

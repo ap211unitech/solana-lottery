@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/lottery_app.json`.
  */
 export type LotteryApp = {
-  "address": "JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H",
+  "address": "GUqzFEu8aYAwqpBBAZHWKGTAVtecZw8P2CxtUuFwK5QK",
   "metadata": {
     "name": "lotteryApp",
     "version": "0.1.0",

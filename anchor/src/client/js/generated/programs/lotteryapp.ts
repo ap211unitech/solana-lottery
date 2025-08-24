@@ -13,13 +13,37 @@ import {
   type Address,
   type ReadonlyUint8Array,
 } from 'gill';
-import { type ParsedGreetInstruction } from '../instructions';
+import { type ParsedInitializeLotteryInstruction } from '../instructions';
 
 export const LOTTERY_APP_PROGRAM_ADDRESS =
-  'JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H' as Address<'JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H'>;
+  'GUqzFEu8aYAwqpBBAZHWKGTAVtecZw8P2CxtUuFwK5QK' as Address<'GUqzFEu8aYAwqpBBAZHWKGTAVtecZw8P2CxtUuFwK5QK'>;
+
+export enum LotteryAppAccount {
+  TokenLotteryConfig,
+}
+
+export function identifyLotteryAppAccount(
+  account: { data: ReadonlyUint8Array } | ReadonlyUint8Array
+): LotteryAppAccount {
+  const data = 'data' in account ? account.data : account;
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([163, 198, 140, 177, 155, 1, 56, 208])
+      ),
+      0
+    )
+  ) {
+    return LotteryAppAccount.TokenLotteryConfig;
+  }
+  throw new Error(
+    'The provided account could not be identified as a lotteryApp account.'
+  );
+}
 
 export enum LotteryAppInstruction {
-  Greet,
+  InitializeLottery,
 }
 
 export function identifyLotteryAppInstruction(
@@ -30,12 +54,12 @@ export function identifyLotteryAppInstruction(
     containsBytes(
       data,
       fixEncoderSize(getBytesEncoder(), 8).encode(
-        new Uint8Array([203, 194, 3, 150, 228, 58, 181, 62])
+        new Uint8Array([113, 199, 243, 247, 73, 217, 33, 11])
       ),
       0
     )
   ) {
-    return LotteryAppInstruction.Greet;
+    return LotteryAppInstruction.InitializeLottery;
   }
   throw new Error(
     'The provided instruction could not be identified as a lotteryApp instruction.'
@@ -43,7 +67,7 @@ export function identifyLotteryAppInstruction(
 }
 
 export type ParsedLotteryAppInstruction<
-  TProgram extends string = 'JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H',
+  TProgram extends string = 'GUqzFEu8aYAwqpBBAZHWKGTAVtecZw8P2CxtUuFwK5QK',
 > = {
-  instructionType: LotteryAppInstruction.Greet;
-} & ParsedGreetInstruction<TProgram>;
+  instructionType: LotteryAppInstruction.InitializeLottery;
+} & ParsedInitializeLotteryInstruction<TProgram>;
