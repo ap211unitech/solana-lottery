@@ -37,4 +37,8 @@ pub mod lottery_app {
     pub fn buy_ticket(ctx: Context<BuyLotteryTicket>) -> Result<()> {
         instructions::buy_lottery_ticket(ctx)
     }
+
+    pub fn commit_randomness_account(ctx: Context<CommitRandomnessAccount>) -> Result<()> {
+        instructions::commit_randomness_account(ctx)
+    }
 }

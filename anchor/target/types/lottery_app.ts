@@ -363,6 +363,59 @@ export type LotteryApp = {
       "args": []
     },
     {
+      "name": "commitRandomnessAccount",
+      "discriminator": [
+        201,
+        0,
+        155,
+        183,
+        94,
+        254,
+        129,
+        61
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "lottery",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  111,
+                  116,
+                  116,
+                  101,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lottery.lottery_id",
+                "account": "tokenLotteryConfig"
+              },
+              {
+                "kind": "account",
+                "path": "signer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "randomnessAccount"
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "initializeConfig",
       "discriminator": [
         208,
@@ -701,6 +754,21 @@ export type LotteryApp = {
       "code": 6000,
       "name": "lotteryNotOpen",
       "msg": "Lottery ticket sale is closed now"
+    },
+    {
+      "code": 6001,
+      "name": "lotteryNotCompleted",
+      "msg": "Lottery not completed"
+    },
+    {
+      "code": 6002,
+      "name": "notAuthorized",
+      "msg": "Not authorized"
+    },
+    {
+      "code": 6003,
+      "name": "randomnessAlreadyRevealed",
+      "msg": "Randomness already revealed"
     }
   ],
   "types": [
