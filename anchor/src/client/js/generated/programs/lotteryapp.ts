@@ -15,6 +15,7 @@ import {
 } from 'gill';
 import {
   type ParsedBuyTicketInstruction,
+  type ParsedCommitRandomnessAccountInstruction,
   type ParsedInitializeConfigInstruction,
   type ParsedInitializeLotteryInstruction,
 } from '../instructions';
@@ -48,6 +49,7 @@ export function identifyLotteryAppAccount(
 
 export enum LotteryAppInstruction {
   BuyTicket,
+  CommitRandomnessAccount,
   InitializeConfig,
   InitializeLottery,
 }
@@ -66,6 +68,17 @@ export function identifyLotteryAppInstruction(
     )
   ) {
     return LotteryAppInstruction.BuyTicket;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([201, 0, 155, 183, 94, 254, 129, 61])
+      ),
+      0
+    )
+  ) {
+    return LotteryAppInstruction.CommitRandomnessAccount;
   }
   if (
     containsBytes(
@@ -100,6 +113,9 @@ export type ParsedLotteryAppInstruction<
   | ({
       instructionType: LotteryAppInstruction.BuyTicket;
     } & ParsedBuyTicketInstruction<TProgram>)
+  | ({
+      instructionType: LotteryAppInstruction.CommitRandomnessAccount;
+    } & ParsedCommitRandomnessAccountInstruction<TProgram>)
   | ({
       instructionType: LotteryAppInstruction.InitializeConfig;
     } & ParsedInitializeConfigInstruction<TProgram>)

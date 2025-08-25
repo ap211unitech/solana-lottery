@@ -7,5 +7,6 @@
  */
 
 export * from './buyTicket';
+export * from './commitRandomnessAccount';
 export * from './initializeConfig';
 export * from './initializeLottery';

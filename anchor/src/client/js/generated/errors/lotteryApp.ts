@@ -16,13 +16,26 @@ import { LOTTERY_APP_PROGRAM_ADDRESS } from '../programs';
 
 /** LotteryNotOpen: Lottery ticket sale is closed now */
 export const LOTTERY_APP_ERROR__LOTTERY_NOT_OPEN = 0x1770; // 6000
+/** LotteryNotCompleted: Lottery not completed */
+export const LOTTERY_APP_ERROR__LOTTERY_NOT_COMPLETED = 0x1771; // 6001
+/** NotAuthorized: Not authorized */
+export const LOTTERY_APP_ERROR__NOT_AUTHORIZED = 0x1772; // 6002
+/** RandomnessAlreadyRevealed: Randomness already revealed */
+export const LOTTERY_APP_ERROR__RANDOMNESS_ALREADY_REVEALED = 0x1773; // 6003
 
-export type LotteryAppError = typeof LOTTERY_APP_ERROR__LOTTERY_NOT_OPEN;
+export type LotteryAppError =
+  | typeof LOTTERY_APP_ERROR__LOTTERY_NOT_COMPLETED
+  | typeof LOTTERY_APP_ERROR__LOTTERY_NOT_OPEN
+  | typeof LOTTERY_APP_ERROR__NOT_AUTHORIZED
+  | typeof LOTTERY_APP_ERROR__RANDOMNESS_ALREADY_REVEALED;
 
 let lotteryAppErrorMessages: Record<LotteryAppError, string> | undefined;
 if (process.env.NODE_ENV !== 'production') {
   lotteryAppErrorMessages = {
+    [LOTTERY_APP_ERROR__LOTTERY_NOT_COMPLETED]: `Lottery not completed`,
     [LOTTERY_APP_ERROR__LOTTERY_NOT_OPEN]: `Lottery ticket sale is closed now`,
+    [LOTTERY_APP_ERROR__NOT_AUTHORIZED]: `Not authorized`,
+    [LOTTERY_APP_ERROR__RANDOMNESS_ALREADY_REVEALED]: `Randomness already revealed`,
   };
 }
 
