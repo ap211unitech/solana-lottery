@@ -11,14 +11,14 @@ const programAddress = getLotteryappProgramId("solana:localnet");
 const { rpc } = createSolanaClient({ urlOrMoniker: process.env.ANCHOR_PROVIDER_URL! });
 
 const lotteryId = new BN(1);
-const startTime = Date.now();
-const endTime = Date.now() + 1000000;
+const startTime = new BN(1);
+const endTime = new BN(1000000);
 const ticketPrice = 5 * LAMPORTS_PER_SOL;
 
 const LOTTERY_COLLECTION = {
-  name: "Collection #1",
+  name: "Lottery Collection",
   symbol: "LTC",
-  uri: "https://assets.staticimg.com/reaper-image/6602aca452890a0001ffeb45_MicrosoftTeams-image%20%2888%29.png?d=800x450&format=webp",
+  uri: "https://drive.google.com/file/d/1aET3d5o2O1Keax-aur-YXGzWOhoooNws/view",
 };
 
 describe("Lottery App", () => {
@@ -70,6 +70,8 @@ describe("Lottery App", () => {
       programAddress,
       seeds: [Buffer.from("lottery_collection"), lotteryId.toArrayLike(Buffer, "le", 8), addressEncoder.encode(payer.address)],
     });
+
+    console.log(lotteryCollectionPda);
 
     const [lotteryCollectionTokenAccount] = await getProgramDerivedAddress({
       programAddress,

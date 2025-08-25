@@ -20,6 +20,7 @@ export const sendAndConfirm = async ({ ix, payer }: { ix: Instruction; payer: Ke
     instructions: [ix],
     version: "legacy",
     latestBlockhash: await getLatestBlockhash(),
+    computeUnitLimit: 400_000,
   });
   const signedTransaction = await signTransactionMessageWithSigners(tx);
   return await sendAndConfirmTransaction(signedTransaction);

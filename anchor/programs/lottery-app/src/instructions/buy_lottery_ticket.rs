@@ -160,8 +160,6 @@ pub struct BuyLotteryTicket<'info> {
 
     #[account(
         mint::decimals = 0,
-        mint::authority = lottery_collection,
-        mint::freeze_authority = lottery_collection,
         mint::token_program = token_program,
         seeds = [b"lottery_collection", lottery_config.lottery_id.to_le_bytes().as_ref(), signer.key.as_ref()],
         bump
