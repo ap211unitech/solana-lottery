@@ -71,8 +71,6 @@ describe("Lottery App", () => {
       seeds: [Buffer.from("lottery_collection"), lotteryId.toArrayLike(Buffer, "le", 8), addressEncoder.encode(payer.address)],
     });
 
-    console.log(lotteryCollectionPda);
-
     const [lotteryCollectionTokenAccount] = await getProgramDerivedAddress({
       programAddress,
       seeds: [Buffer.from("lottery_collection_token_account"), addressEncoder.encode(payer.address), addressEncoder.encode(lotteryCollectionPda)],
