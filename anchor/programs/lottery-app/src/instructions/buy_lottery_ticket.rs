@@ -17,8 +17,8 @@ pub fn buy_lottery_ticket(ctx: Context<BuyLotteryTicket>) -> Result<()> {
     let clock = Clock::get()?;
 
     // Check if lottery is open
-    if clock.slot < ctx.accounts.lottery_config.start_time
-        || clock.slot > ctx.accounts.lottery_config.end_time
+    if clock.unix_timestamp < (ctx.accounts.lottery_config.start_time as i64)
+        || clock.unix_timestamp > (ctx.accounts.lottery_config.end_time as i64)
     {
         return Err(ErrorCode::LotteryNotOpen.into());
     }

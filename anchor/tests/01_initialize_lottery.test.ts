@@ -11,8 +11,8 @@ const programAddress = getLotteryappProgramId("solana:localnet");
 const { rpc } = createSolanaClient({ urlOrMoniker: process.env.ANCHOR_PROVIDER_URL! });
 
 const lotteryId = new BN(1);
-const startTime = new BN(1);
-const endTime = new BN(1000000);
+const startTime = Math.floor(Date.now() / 1000);
+const endTime = startTime + 10000;
 const ticketPrice = 5 * LAMPORTS_PER_SOL;
 
 const LOTTERY_COLLECTION = {

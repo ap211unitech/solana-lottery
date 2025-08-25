@@ -18,7 +18,7 @@ describe("Lottery App", () => {
     payer = await loadKeypairSignerFromFile(process.env.ANCHOR_WALLET!);
   });
 
-  it("Should initialize the lottery config", async () => {
+  it("Should buy the lottery ticket", async () => {
     const addressEncoder = getAddressEncoder();
     const payerBalanceBefore = await rpc.getBalance(payer.address).send();
 
