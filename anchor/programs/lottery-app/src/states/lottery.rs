@@ -5,7 +5,7 @@ use anchor_lang::prelude::*;
 pub struct TokenLotteryConfig {
     pub lottery_id: u64,
     pub bump: u8,
-    pub winner: Option<Pubkey>,
+    pub winner: Option<u64>,
     pub winner_chosen: bool,
     pub start_time: u64,
     pub end_time: u64,

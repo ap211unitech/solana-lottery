@@ -13,4 +13,16 @@ pub enum ErrorCode {
 
     #[msg("Randomness already revealed")]
     RandomnessAlreadyRevealed,
+
+    #[msg("Incorrect randomness account")]
+    IncorrectRandomnessAccount,
+
+    #[msg("Winner not chosen")]
+    WinnerNotChosen,
+
+    #[msg("Winner already chosen")]
+    WinnerChosen,
+
+    #[msg("Randomness not resolved")]
+    RandomnessNotResolved,
 }

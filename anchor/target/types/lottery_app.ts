@@ -732,6 +732,58 @@ export type LotteryApp = {
           "type": "string"
         }
       ]
+    },
+    {
+      "name": "revealWinner",
+      "discriminator": [
+        234,
+        209,
+        237,
+        109,
+        16,
+        196,
+        64,
+        254
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "lottery",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  111,
+                  116,
+                  116,
+                  101,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lottery.lottery_id",
+                "account": "tokenLotteryConfig"
+              },
+              {
+                "kind": "account",
+                "path": "signer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "randomnessAccount"
+        }
+      ],
+      "args": []
     }
   ],
   "accounts": [
@@ -769,6 +821,26 @@ export type LotteryApp = {
       "code": 6003,
       "name": "randomnessAlreadyRevealed",
       "msg": "Randomness already revealed"
+    },
+    {
+      "code": 6004,
+      "name": "incorrectRandomnessAccount",
+      "msg": "Incorrect randomness account"
+    },
+    {
+      "code": 6005,
+      "name": "winnerNotChosen",
+      "msg": "Winner not chosen"
+    },
+    {
+      "code": 6006,
+      "name": "winnerChosen",
+      "msg": "Winner already chosen"
+    },
+    {
+      "code": 6007,
+      "name": "randomnessNotResolved",
+      "msg": "Randomness not resolved"
     }
   ],
   "types": [
@@ -788,7 +860,7 @@ export type LotteryApp = {
           {
             "name": "winner",
             "type": {
-              "option": "pubkey"
+              "option": "u64"
             }
           },
           {

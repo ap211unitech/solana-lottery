@@ -41,4 +41,8 @@ pub mod lottery_app {
     pub fn commit_randomness_account(ctx: Context<CommitRandomnessAccount>) -> Result<()> {
         instructions::commit_randomness_account(ctx)
     }
+
+    pub fn reveal_winner(ctx: Context<RevealWinner>) -> Result<()> {
+        instructions::reveal_winner(ctx)
+    }
 }
