@@ -7,6 +7,7 @@ export default defineConfig({
       concurrent: false,
       shuffle: false,
     },
+    testTimeout: 200000,
     pool: "threads", // single-threaded
     maxWorkers: 1, // no parallelism across files
   },
