@@ -45,4 +45,8 @@ pub mod lottery_app {
     pub fn reveal_winner(ctx: Context<RevealWinner>) -> Result<()> {
         instructions::reveal_winner(ctx)
     }
+
+    pub fn claim_prize(ctx: Context<ClaimPrize>) -> Result<()> {
+        instructions::claim_prize(ctx)
+    }
 }

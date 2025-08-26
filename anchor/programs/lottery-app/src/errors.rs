@@ -25,4 +25,10 @@ pub enum ErrorCode {
 
     #[msg("Randomness not resolved")]
     RandomnessNotResolved,
+
+    #[msg("Ticket is not verified")]
+    NotVerifiedTicket,
+
+    #[msg("Incorrect ticket")]
+    IncorrectTicket,
 }

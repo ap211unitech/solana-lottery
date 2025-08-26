@@ -1,7 +1,7 @@
 use anchor_lang::prelude::*;
-use switchboard_on_demand::RandomnessAccountData;
 
 use crate::{errors::ErrorCode, states::lottery::TokenLotteryConfig};
+use switchboard_on_demand::RandomnessAccountData;
 
 pub fn reveal_winner(ctx: Context<RevealWinner>) -> Result<()> {
     let clock = Clock::get()?;
