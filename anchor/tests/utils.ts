@@ -23,5 +23,5 @@ export const sendAndConfirm = async ({ ix, payer }: { ix: Instruction; payer: Ke
     computeUnitLimit: 400_000,
   });
   const signedTransaction = await signTransactionMessageWithSigners(tx);
-  return await sendAndConfirmTransaction(signedTransaction);
+  return await sendAndConfirmTransaction(signedTransaction, { commitment: "confirmed" });
 };
