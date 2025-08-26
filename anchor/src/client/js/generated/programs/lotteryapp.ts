@@ -15,9 +15,11 @@ import {
 } from 'gill';
 import {
   type ParsedBuyTicketInstruction,
+  type ParsedClaimPrizeInstruction,
   type ParsedCommitRandomnessAccountInstruction,
   type ParsedInitializeConfigInstruction,
   type ParsedInitializeLotteryInstruction,
+  type ParsedRevealWinnerInstruction,
 } from '../instructions';
 
 export const LOTTERY_APP_PROGRAM_ADDRESS =
@@ -49,9 +51,11 @@ export function identifyLotteryAppAccount(
 
 export enum LotteryAppInstruction {
   BuyTicket,
+  ClaimPrize,
   CommitRandomnessAccount,
   InitializeConfig,
   InitializeLottery,
+  RevealWinner,
 }
 
 export function identifyLotteryAppInstruction(
@@ -68,6 +72,17 @@ export function identifyLotteryAppInstruction(
     )
   ) {
     return LotteryAppInstruction.BuyTicket;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([157, 233, 139, 121, 246, 62, 234, 235])
+      ),
+      0
+    )
+  ) {
+    return LotteryAppInstruction.ClaimPrize;
   }
   if (
     containsBytes(
@@ -102,6 +117,17 @@ export function identifyLotteryAppInstruction(
   ) {
     return LotteryAppInstruction.InitializeLottery;
   }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([234, 209, 237, 109, 16, 196, 64, 254])
+      ),
+      0
+    )
+  ) {
+    return LotteryAppInstruction.RevealWinner;
+  }
   throw new Error(
     'The provided instruction could not be identified as a lotteryApp instruction.'
   );
@@ -114,6 +140,9 @@ export type ParsedLotteryAppInstruction<
       instructionType: LotteryAppInstruction.BuyTicket;
     } & ParsedBuyTicketInstruction<TProgram>)
   | ({
+      instructionType: LotteryAppInstruction.ClaimPrize;
+    } & ParsedClaimPrizeInstruction<TProgram>)
+  | ({
       instructionType: LotteryAppInstruction.CommitRandomnessAccount;
     } & ParsedCommitRandomnessAccountInstruction<TProgram>)
   | ({
@@ -121,4 +150,7 @@ export type ParsedLotteryAppInstruction<
     } & ParsedInitializeConfigInstruction<TProgram>)
   | ({
       instructionType: LotteryAppInstruction.InitializeLottery;
-    } & ParsedInitializeLotteryInstruction<TProgram>);
+    } & ParsedInitializeLotteryInstruction<TProgram>)
+  | ({
+      instructionType: LotteryAppInstruction.RevealWinner;
+    } & ParsedRevealWinnerInstruction<TProgram>);

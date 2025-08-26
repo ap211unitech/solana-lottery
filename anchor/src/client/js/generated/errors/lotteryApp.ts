@@ -22,20 +22,44 @@ export const LOTTERY_APP_ERROR__LOTTERY_NOT_COMPLETED = 0x1771; // 6001
 export const LOTTERY_APP_ERROR__NOT_AUTHORIZED = 0x1772; // 6002
 /** RandomnessAlreadyRevealed: Randomness already revealed */
 export const LOTTERY_APP_ERROR__RANDOMNESS_ALREADY_REVEALED = 0x1773; // 6003
+/** IncorrectRandomnessAccount: Incorrect randomness account */
+export const LOTTERY_APP_ERROR__INCORRECT_RANDOMNESS_ACCOUNT = 0x1774; // 6004
+/** WinnerNotChosen: Winner not chosen */
+export const LOTTERY_APP_ERROR__WINNER_NOT_CHOSEN = 0x1775; // 6005
+/** WinnerChosen: Winner already chosen */
+export const LOTTERY_APP_ERROR__WINNER_CHOSEN = 0x1776; // 6006
+/** RandomnessNotResolved: Randomness not resolved */
+export const LOTTERY_APP_ERROR__RANDOMNESS_NOT_RESOLVED = 0x1777; // 6007
+/** NotVerifiedTicket: Ticket is not verified */
+export const LOTTERY_APP_ERROR__NOT_VERIFIED_TICKET = 0x1778; // 6008
+/** IncorrectTicket: Incorrect ticket */
+export const LOTTERY_APP_ERROR__INCORRECT_TICKET = 0x1779; // 6009
 
 export type LotteryAppError =
+  | typeof LOTTERY_APP_ERROR__INCORRECT_RANDOMNESS_ACCOUNT
+  | typeof LOTTERY_APP_ERROR__INCORRECT_TICKET
   | typeof LOTTERY_APP_ERROR__LOTTERY_NOT_COMPLETED
   | typeof LOTTERY_APP_ERROR__LOTTERY_NOT_OPEN
   | typeof LOTTERY_APP_ERROR__NOT_AUTHORIZED
-  | typeof LOTTERY_APP_ERROR__RANDOMNESS_ALREADY_REVEALED;
+  | typeof LOTTERY_APP_ERROR__NOT_VERIFIED_TICKET
+  | typeof LOTTERY_APP_ERROR__RANDOMNESS_ALREADY_REVEALED
+  | typeof LOTTERY_APP_ERROR__RANDOMNESS_NOT_RESOLVED
+  | typeof LOTTERY_APP_ERROR__WINNER_CHOSEN
+  | typeof LOTTERY_APP_ERROR__WINNER_NOT_CHOSEN;
 
 let lotteryAppErrorMessages: Record<LotteryAppError, string> | undefined;
 if (process.env.NODE_ENV !== 'production') {
   lotteryAppErrorMessages = {
+    [LOTTERY_APP_ERROR__INCORRECT_RANDOMNESS_ACCOUNT]: `Incorrect randomness account`,
+    [LOTTERY_APP_ERROR__INCORRECT_TICKET]: `Incorrect ticket`,
     [LOTTERY_APP_ERROR__LOTTERY_NOT_COMPLETED]: `Lottery not completed`,
     [LOTTERY_APP_ERROR__LOTTERY_NOT_OPEN]: `Lottery ticket sale is closed now`,
     [LOTTERY_APP_ERROR__NOT_AUTHORIZED]: `Not authorized`,
+    [LOTTERY_APP_ERROR__NOT_VERIFIED_TICKET]: `Ticket is not verified`,
     [LOTTERY_APP_ERROR__RANDOMNESS_ALREADY_REVEALED]: `Randomness already revealed`,
+    [LOTTERY_APP_ERROR__RANDOMNESS_NOT_RESOLVED]: `Randomness not resolved`,
+    [LOTTERY_APP_ERROR__WINNER_CHOSEN]: `Winner already chosen`,
+    [LOTTERY_APP_ERROR__WINNER_NOT_CHOSEN]: `Winner not chosen`,
   };
 }
 

@@ -7,6 +7,8 @@
  */
 
 export * from './buyTicket';
+export * from './claimPrize';
 export * from './commitRandomnessAccount';
 export * from './initializeConfig';
 export * from './initializeLottery';
+export * from './revealWinner';

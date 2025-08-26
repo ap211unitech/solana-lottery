@@ -59,7 +59,7 @@ export type TokenLotteryConfig = {
   discriminator: ReadonlyUint8Array;
   lotteryId: bigint;
   bump: number;
-  winner: Option<Address>;
+  winner: Option<bigint>;
   winnerChosen: boolean;
   startTime: bigint;
   endTime: bigint;
@@ -73,7 +73,7 @@ export type TokenLotteryConfig = {
 export type TokenLotteryConfigArgs = {
   lotteryId: number | bigint;
   bump: number;
-  winner: OptionOrNullable<Address>;
+  winner: OptionOrNullable<number | bigint>;
   winnerChosen: boolean;
   startTime: number | bigint;
   endTime: number | bigint;
@@ -90,7 +90,7 @@ export function getTokenLotteryConfigEncoder(): Encoder<TokenLotteryConfigArgs> 
       ['discriminator', fixEncoderSize(getBytesEncoder(), 8)],
       ['lotteryId', getU64Encoder()],
       ['bump', getU8Encoder()],
-      ['winner', getOptionEncoder(getAddressEncoder())],
+      ['winner', getOptionEncoder(getU64Encoder())],
       ['winnerChosen', getBooleanEncoder()],
       ['startTime', getU64Encoder()],
       ['endTime', getU64Encoder()],
@@ -109,7 +109,7 @@ export function getTokenLotteryConfigDecoder(): Decoder<TokenLotteryConfig> {
     ['discriminator', fixDecoderSize(getBytesDecoder(), 8)],
     ['lotteryId', getU64Decoder()],
     ['bump', getU8Decoder()],
-    ['winner', getOptionDecoder(getAddressDecoder())],
+    ['winner', getOptionDecoder(getU64Decoder())],
     ['winnerChosen', getBooleanDecoder()],
     ['startTime', getU64Decoder()],
     ['endTime', getU64Decoder()],
