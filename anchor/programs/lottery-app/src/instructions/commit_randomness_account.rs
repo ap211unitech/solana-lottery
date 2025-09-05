@@ -6,7 +6,7 @@ use switchboard_on_demand::RandomnessAccountData;
 pub fn commit_randomness_account(ctx: Context<CommitRandomnessAccount>) -> Result<()> {
     let clock = Clock::get()?;
 
-    if clock.unix_timestamp > (ctx.accounts.lottery.end_time as i64) {
+    if clock.unix_timestamp < (ctx.accounts.lottery.end_time as i64) {
         return Err(ErrorCode::LotteryNotCompleted.into());
     }
 
